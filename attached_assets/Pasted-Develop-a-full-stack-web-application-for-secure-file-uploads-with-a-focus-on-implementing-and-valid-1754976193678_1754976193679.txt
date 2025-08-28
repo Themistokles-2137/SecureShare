@@ -1,0 +1,53 @@
+Develop a full-stack web application for secure file uploads, with a focus on implementing and validating SRE principles. The project must have two main components: a robust backend API and a data analysis module.
+
+Part 1: The Secure File Upload API (Based on Screenshots)
+
+The backend, built with Python (using Flask or FastAPI), will provide a secure API for users to upload files. It should include:
+
+File Upload Endpoint: An endpoint accepting file uploads (e.g., PDFs, DOCX, images).
+
+File Validation:
+
+Validate file type, content, and extension. The API should be configured to reject dangerous file types (e.g., .exe, scripts).
+
+Validate file size against a predefined limit.
+
+Malware Scanning:
+
+Implement a placeholder for a file scanner that simulates a basic signature-based or heuristic analysis. This function should return a status (e.g., 'malicious', 'clean', 'unknown') and simulate a configurable response time.
+
+SLI Measurement:
+
+Instrument the API to log key Service Level Indicators (SLIs) to an in-memory database or a simple file. These SLIs include:
+
+Upload API latency.
+
+Success vs. failed uploads.
+
+Suspicious file upload rate.
+
+Alert counts per hour.
+
+The frontend, using a modern framework like React or Vue.js, should provide a user interface to upload files and a simple dashboard to display the real-time SLI data collected by the backend.
+
+Part 2: The Analytical Foundation
+
+In addition to the API, create a separate Python module or script dedicated to data analysis and simulation. This module is the core of the project's SRE-focused design and should:
+
+Simulate Historical Data:
+
+Generate a time-series dataset of simulated API performance metrics over a multi-year period.
+
+This simulation should be able to inject configurable periods of performance degradation corresponding to both internal events (e.g., "code deployments") and external factors (e.g., "elections," "natural disasters," "major economic announcements").
+
+Analyze and Evaluate:
+
+Run a data analysis script on the simulated historical data to compute key metrics like p95 response time and average uptime.
+
+Based on this analysis, provide a reasoned recommendation for a future Service Level Agreement (SLA).
+
+Validate Proposed SLOs:
+
+Use the analysis to evaluate the team's proposed SLOs (File scan response time < 500ms for 95% of files, Uptime 99.9%, Upload success rate > 99%). The script should output a clear statement on whether these targets are achievable given the simulated historical performance and external factors.
+
+The final project structure should include the API code, the frontend code, and a separate, well-documented analysis.py script that runs the simulations and provides the detailed report. The README file should explain how these two parts of the project work together to create a robust, well-engineered solution.
